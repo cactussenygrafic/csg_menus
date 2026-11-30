@@ -1,0 +1,352 @@
+.csg-dm-panel[hidden],
+.csg-dm-drawer:not([open]) {
+    display: none !important;
+}
+
+.csg-dm-panel {
+    box-sizing: border-box;
+    position: fixed;
+    z-index: 100000;
+    padding: 0;
+    border: 0;
+    background: var(--csg-dm-background, #fff);
+    color: var(--csg-dm-color, #222);
+    overscroll-behavior: contain;
+    overflow: auto;
+}
+
+.csg-dm-mega {
+    top: var(--csg-dm-top, 0px);
+    left: 50%;
+    translate: -50%;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    max-height: calc(100dvh - var(--csg-dm-top, 0px) - 12px);
+    box-shadow: 0 12px 36px #0003;
+}
+
+.csg-dm-drawer {
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: max-content;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+}
+
+.csg-dm-drawer.csg-dm-left {
+    inset: 0 auto 0 0;
+}
+
+.csg-dm-drawer::backdrop {
+    background: transparent;
+}
+
+.csg-dm-drawer.csg-dm-dim::backdrop {
+    background: #0008;
+}
+
+.csg-dm-locked {
+    overflow: hidden;
+}
+
+.csg-dm-close {
+    position: sticky;
+    top: .75rem;
+    z-index: 2;
+    display: block;
+    margin: .75rem .75rem 0 auto;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.csg-dm-close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Animate only the panel wrapper so Divi modules retain their own transforms. */
+[data-csg-motion="fade"] {
+    --csg-dm-entry: csg-dm-fade;
+}
+
+[data-csg-motion="slide"] {
+    --csg-dm-entry: csg-dm-slide;
+    --csg-dm-from-y: -16px;
+}
+
+[data-csg-motion="reveal"] {
+    --csg-dm-entry: csg-dm-reveal;
+    transform-origin: top center;
+}
+
+.csg-dm-drawer,
+.csg-dm-preview-panel[data-type="drawer"] {
+    --csg-dm-from-x: 100%;
+    --csg-dm-from-y: 0px;
+}
+
+.csg-dm-drawer.csg-dm-left,
+.csg-dm-preview-panel[data-side="left"] {
+    --csg-dm-from-x: -100%;
+    transform-origin: left center;
+}
+
+.csg-dm-drawer.csg-dm-right {
+    transform-origin: right center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .csg-dm-panel:not([hidden]),
+    .csg-dm-preview-panel[data-csg-motion] {
+        animation: var(--csg-dm-entry, none) var(--csg-dm-duration, 240ms) cubic-bezier(.2, .75, .25, 1) both;
+    }
+
+    .csg-dm-drawer.csg-dm-dim[open]:not([data-csg-motion="none"])::backdrop {
+        animation: csg-dm-fade var(--csg-dm-duration, 240ms) ease-out both;
+    }
+}
+
+@keyframes csg-dm-fade {
+    from { opacity: 0; }
+}
+
+@keyframes csg-dm-slide {
+    from { transform: translate(var(--csg-dm-from-x, 0px), var(--csg-dm-from-y, 0px)); }
+}
+
+@keyframes csg-dm-reveal {
+    from { opacity: 0; transform: translateY(-5px) scale(.985); }
+}
+
+.csg-dm-drawer.csg-dm-full {
+    inset: 0;
+    width: 100%;
+    max-width: none;
+}
+
+.csg-dm-modal:not([open]) {
+    display: none !important;
+}
+
+.csg-dm-modal {
+    inset: 0;
+    margin: auto;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    max-height: calc(100dvh - 32px);
+    border-radius: 8px;
+}
+
+.csg-dm-modal::backdrop {
+    background: transparent;
+}
+
+.csg-dm-modal.csg-dm-dim::backdrop {
+    background: color-mix(in srgb, var(--csg-dm-overlay-color, #000) calc(var(--csg-dm-overlay-alpha, .53) * 100%), transparent);
+}
+
+.csg-dm-panel {
+    overflow: visible;
+    background: transparent;
+}
+
+.csg-dm-surface {
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--csg-dm-background, #fff);
+    border-radius: inherit;
+}
+
+.csg-dm-mega .csg-dm-surface {
+    max-height: inherit;
+}
+
+.csg-dm-drawer .csg-dm-surface {
+    height: 100%;
+}
+
+.csg-dm-modal .csg-dm-surface {
+    max-height: inherit;
+}
+
+.csg-dm-close img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    margin: auto;
+}
+
+.csg-dm-close-exterior {
+    position: absolute;
+    top: 8px;
+    right: calc(100% + 8px);
+    margin: 0;
+}
+
+.csg-dm-left > .csg-dm-close-exterior {
+    left: calc(100% + 8px);
+    right: auto;
+}
+
+.csg-dm-mega > .csg-dm-close-exterior,
+.csg-dm-modal > .csg-dm-close-exterior {
+    top: auto;
+    bottom: calc(100% + 8px);
+    right: 0;
+    left: auto;
+}
+
+.csg-dm-full > .csg-dm-close-exterior {
+    top: 8px;
+    right: 8px;
+    left: auto;
+    bottom: auto;
+}
+
+@media (max-width: 700px) {
+    .csg-dm-panel > .csg-dm-close-exterior {
+        top: 8px;
+        right: 8px;
+        left: auto;
+        bottom: auto;
+    }
+}
+
+.csg-dm-panel:has(> .csg-dm-close-exterior) .csg-dm-surface > .csg-dm-close {
+    margin-right: 62px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .csg-dm-panel:not([hidden]),
+    .csg-dm-preview-panel[data-csg-motion] {
+        animation-timing-function: var(--csg-dm-ease, cubic-bezier(.2,.75,.25,1));
+        animation-delay: var(--csg-dm-delay, 0ms);
+    }
+}
+
+[data-csg-motion="slide"] {
+    --csg-dm-from-y: calc(-1 * var(--csg-dm-distance, 16px));
+}
+
+.csg-dm-drawer[data-csg-motion="slide"],
+.csg-dm-preview-panel[data-type="drawer"][data-csg-motion="slide"] {
+    --csg-dm-from-x: var(--csg-dm-distance, 100%);
+    --csg-dm-from-y: 0px;
+}
+
+.csg-dm-drawer.csg-dm-left[data-csg-motion="slide"],
+.csg-dm-preview-panel[data-type="drawer"][data-side="left"][data-csg-motion="slide"] {
+    --csg-dm-from-x: calc(-1 * var(--csg-dm-distance, 100%));
+}
+
+.csg-dm-header {
+    top: 0 !important;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 9999;
+}
+
+.admin-bar .csg-dm-header { top: 32px !important; }
+@media (max-width: 782px) { .admin-bar .csg-dm-header { top: 46px !important; } }
+@media (max-width: 600px) { .admin-bar .csg-dm-header { top: 0 !important; } }
+
+.csg-dm-header-absolute_fixed { position: absolute !important; }
+.csg-dm-header-fixed,
+.csg-dm-header-absolute_fixed.csg-dm-header-stuck { position: fixed !important; }
+
+.mobile_menu_bar.csg-dm-has-burger::before { display: none; }
+.csg-dm-burger { display: block; width: 32px; height: 32px; object-fit: contain; }
+
+.csg-dm-modal:has(> .csg-dm-close-exterior) { max-height: calc(100dvh - 116px); }
+.csg-dm-mega > .csg-dm-close-exterior { right: 0; bottom: calc(100% + 4px); }
+
+.csg-dm-drawer:is(.csg-dm-top, .csg-dm-bottom):not(.csg-dm-full) {
+    inset: 0 0 auto;
+    width: 100%;
+    height: fit-content;
+}
+
+.csg-dm-drawer.csg-dm-bottom:not(.csg-dm-full) {
+    inset: auto 0 0;
+}
+
+.csg-dm-drawer.csg-dm-top[data-csg-motion="slide"],
+.csg-dm-preview-panel[data-type="drawer"][data-side="top"][data-csg-motion="slide"] {
+    --csg-dm-from-x: 0px;
+    --csg-dm-from-y: calc(-1 * var(--csg-dm-distance, 100%));
+}
+
+.csg-dm-drawer.csg-dm-bottom[data-csg-motion="slide"],
+.csg-dm-preview-panel[data-type="drawer"][data-side="bottom"][data-csg-motion="slide"] {
+    --csg-dm-from-x: 0px;
+    --csg-dm-from-y: var(--csg-dm-distance, 100%);
+}
+
+.csg-dm-drawer.csg-dm-top:not(.csg-dm-full) > .csg-dm-close-exterior {
+    inset: calc(100% + 8px) 8px auto auto;
+}
+
+.csg-dm-drawer.csg-dm-bottom:not(.csg-dm-full) > .csg-dm-close-exterior {
+    inset: auto 8px calc(100% + 8px) auto;
+}
+
+.csg-dm-drawer:is(.csg-dm-top, .csg-dm-bottom) > .csg-dm-close-exterior {
+    right: 8px;
+}
+
+
+
+[data-csg-motion="zoom"] {
+    --csg-dm-entry: csg-dm-zoom;
+}
+
+@keyframes csg-dm-zoom {
+    from { opacity: 0; scale: var(--csg-dm-scale, .94); }
+}
+
+[data-csg-motion="clip"] {
+    --csg-dm-clip-start: inset(0 0 100% 0);
+}
+[data-csg-edge="bottom"] { --csg-dm-clip-start: inset(100% 0 0 0); }
+[data-csg-edge="left"] { --csg-dm-clip-start: inset(0 100% 0 0); }
+[data-csg-edge="right"] { --csg-dm-clip-start: inset(0 0 0 100%); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .csg-dm-preview-panel[data-csg-motion="clip"] {
+        --csg-dm-entry: csg-dm-clip;
+    }
+
+    .csg-dm-panel[data-csg-motion="clip"]:is([open], .csg-dm-mega:not([hidden])) > .csg-dm-surface {
+        animation: csg-dm-clip var(--csg-dm-duration, 240ms) var(--csg-dm-ease, ease-out) var(--csg-dm-delay, 0ms) backwards;
+    }
+}
+
+@keyframes csg-dm-clip {
+    from { clip-path: var(--csg-dm-clip-start); }
+    to { clip-path: inset(0); }
+}
+
+.csg-dm-svg-icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+    background: currentColor;
+    mask-image: var(--csg-dm-icon-mask);
+    mask-mode: luminance;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+}
+
+.csg-dm-close { color: var(--csg-dm-close-color, inherit); }
